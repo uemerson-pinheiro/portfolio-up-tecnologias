@@ -17,8 +17,8 @@
     </a>
     <nav class="menu" aria-label="Seções">
       {% for s in sistemas %}<a href="#{{ s.id }}">{{ s.nome_curto }}</a>{% endfor %}
-      <a href="#{{ sistemas[0].id }}-diferenciais">Diferenciais</a>
-      <a href="#{{ sistemas[0].id }}-implantacao">Implantação</a>
+      {% if sistemas[0].diferenciais %}<a href="#{{ sistemas[0].id }}-diferenciais">Diferenciais</a>{% endif %}
+      {% if sistemas[0].implantacao %}<a href="#{{ sistemas[0].id }}-implantacao">Implantação</a>{% endif %}
       <a class="botao botao-pequeno" href="#contato">Solicite uma proposta</a>
     </nav>
   </div>
@@ -27,7 +27,7 @@
 <main id="inicio">
 
 <section class="abertura">
-  <div class="largura abertura-grade">
+  <div class="largura abertura-grade{% if not sistemas[0].capa_img %} abertura-sem-capa{% endif %}">
     <div>
       <p class="sobretitulo">{{ empresa.nome }}</p>
       <h1>{{ empresa.slogan }}</h1>
@@ -37,10 +37,12 @@
         <a class="botao botao-contorno so-tela" href="{{ pdf_nome }}" download>Baixar em PDF</a>
       </div>
     </div>
+    {% if sistemas[0].capa_img %}
     <figure class="moldura moldura-abertura">
       <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i></div>
       {{ imagem(sistemas[0].capa_img, eager=True) }}
     </figure>
+    {% endif %}
   </div>
 </section>
 
@@ -48,11 +50,12 @@
 <section class="sistema" id="{{ s.id }}">
   <div class="largura">
     <header class="sistema-cabecalho">
-      <p class="sobretitulo">Sistema</p>
+      <p class="sobretitulo">{{ s.categoria or "Sistema" }}</p>
       <h2>{{ s.nome }}</h2>
       <p class="sistema-resumo">{{ s.resumo }}</p>
     </header>
 
+    {% if s.problema and s.solucao %}
     <div class="duas-colunas">
       <div class="cartao cartao-problema">
         <h3>{{ s.problema.titulo }}</h3>
@@ -65,26 +68,31 @@
         <ol class="indice-passos">{% for p in s.passos %}<li><a href="#{{ s.id }}-passo-{{ loop.index }}">{{ p.titulo }}</a></li>{% endfor %}</ol>
       </div>
     </div>
+    {% endif %}
   </div>
 
   <div class="passos">
     {% for p in s.passos %}
-    <article class="passo {% if p.telas|length > 1 %}passo-duplo{% endif %} {% if p.telas[0].tipo == 'celular' %}passo-celular{% endif %}" id="{{ s.id }}-passo-{{ loop.index }}">
+    <article class="passo {% if not p.telas %}passo-sem-tela{% elif p.telas|length > 1 %}passo-duplo{% endif %} {% if p.telas and p.telas[0].tipo == 'celular' %}passo-celular{% endif %}" id="{{ s.id }}-passo-{{ loop.index }}">
       <div class="largura">
         <div class="passo-texto">
           <span class="passo-numero">{{ '%02d' % loop.index }}</span>
           <h3>{{ p.titulo }}</h3>
           <p>{{ p.texto }}</p>
+          {% if p.itens %}<ul class="passo-itens">{% for i in p.itens %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
         </div>
+        {% if p.telas %}
         <div class="passo-telas">
           {% for t in p.telas %}{{ tela(t) }}{% endfor %}
         </div>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
 
   <div class="largura">
+    {% if s.gestao %}
     <section class="bloco" id="{{ s.id }}-gestao">
       <h3 class="bloco-titulo">{{ s.gestao.titulo }}</h3>
       <p class="bloco-texto">{{ s.gestao.texto }}</p>
@@ -92,7 +100,9 @@
         {% for t in s.gestao.telas %}{{ tela(t) }}{% endfor %}
       </div>
     </section>
+    {% endif %}
 
+    {% if s.diferenciais %}
     <section class="bloco" id="{{ s.id }}-diferenciais">
       <h3 class="bloco-titulo">{{ s.diferenciais.titulo }}</h3>
       <div class="diferenciais">
@@ -101,7 +111,9 @@
         {% endfor %}
       </div>
     </section>
+    {% endif %}
 
+    {% if s.implantacao %}
     <section class="bloco" id="{{ s.id }}-implantacao">
       <h3 class="bloco-titulo">{{ s.implantacao.titulo }}</h3>
       <ol class="implantacao">
@@ -110,6 +122,7 @@
         {% endfor %}
       </ol>
     </section>
+    {% endif %}
   </div>
 </section>
 {% endfor %}
@@ -132,7 +145,7 @@
 
 <footer class="rodape">
   <div class="largura">
-    <p>{{ empresa.nome }} · As telas foram capturadas em um ambiente de demonstração, com dados fictícios. Nomes, CPFs, telefones e placas não pertencem a pessoas ou veículos reais.</p>
+    <p>{{ empresa.nome }} · {{ empresa.aviso_rodape or "As telas foram capturadas em um ambiente de demonstração, com dados fictícios. Nomes, documentos e telefones não pertencem a pessoas reais." }}</p>
   </div>
 </footer>
 

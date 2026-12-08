@@ -5,6 +5,8 @@
 nome: "UP_tecnologias em Saúde"
 logo: ""          # vazio = usa o nome em texto no lugar da logo
 slogan: "Sistemas para a gestão da saúde pública municipal"
+pdf_nome: "portfolio-up-tecnologias.pdf"   # nome do PDF gerado em docs/
+aviso_rodape: "As telas foram capturadas em um ambiente de demonstração, com dados fictícios. Nomes, CPFs, telefones e placas não pertencem a pessoas ou veículos reais."
 
 apresentacao: >-
   Desenvolvemos sistemas para secretarias municipais de saúde a partir da rotina real

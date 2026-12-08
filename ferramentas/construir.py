@@ -35,7 +35,8 @@ MODELO = RAIZ / "modelo"
 TELAS = RAIZ / "assets" / "img" / "telas"
 MARCA = RAIZ / "assets" / "img" / "marca"
 SAIDA = RAIZ / "docs"
-PDF_NOME = "portfolio-up-tecnologias.pdf"
+EMPRESA = yaml.safe_load((CONTEUDO / "empresa.yaml").read_text(encoding="utf-8"))
+PDF_NOME = EMPRESA.get("pdf_nome", "portfolio.pdf")
 
 LARGURA_COMPUTADOR = 1800
 LARGURA_CELULAR = 600
@@ -145,16 +146,30 @@ def tela(info: dict) -> Markup:
     )
 
 
+def checar_marcadores() -> None:
+    """Aborta se sobrou algum marcador {{...}} do modelo nos textos."""
+    sobras = [f"{a.relative_to(RAIZ)}: {m}" for a in sorted(CONTEUDO.rglob("*.yaml"))
+              for m in re.findall(r"\{\{[^}]*\}\}", a.read_text(encoding="utf-8"))]
+    if sobras:
+        print("Textos ainda com marcadores do modelo — preencha antes de gerar:")
+        for item in sobras[:20]:
+            print("  -", item)
+        sys.exit(1)
+
+
 def carregar() -> tuple[dict, list[dict]]:
+    checar_marcadores()
     empresa = yaml.safe_load((CONTEUDO / "empresa.yaml").read_text(encoding="utf-8"))
     sistemas = []
     for sid in empresa["sistemas"]:
         s = yaml.safe_load((CONTEUDO / "sistemas" / f"{sid}.yaml").read_text(encoding="utf-8"))
-        pasta = s["pasta_telas"]
+        pasta = s.get("pasta_telas", sid)
+        s.setdefault("passos", [])
         for p in s["passos"]:
-            p["telas"] = [dict(preparar_imagem(pasta, t), tipo=t.get("tipo")) for t in p["telas"]]
-        s["gestao"]["telas"] = [preparar_imagem(pasta, t) for t in s["gestao"]["telas"]]
-        s["capa_img"] = preparar_imagem(pasta, {"arquivo": s["capa"], "legenda": s["nome"]})
+            p["telas"] = [dict(preparar_imagem(pasta, t), tipo=t.get("tipo")) for t in p.get("telas") or []]
+        if s.get("gestao"):
+            s["gestao"]["telas"] = [preparar_imagem(pasta, t) for t in s["gestao"].get("telas") or []]
+        s["capa_img"] = preparar_imagem(pasta, {"arquivo": s["capa"], "legenda": s["nome"]}) if s.get("capa") else None
         sistemas.append(s)
     return empresa, sistemas
 
@@ -197,7 +212,7 @@ def gerar_pdf() -> None:
             footer_template=(
                 '<div style="width:100%;font-size:8px;color:#7a8696;padding:0 13mm;'
                 'display:flex;justify-content:space-between;font-family:Segoe UI,Arial,sans-serif">'
-                "<span>UP_tecnologias em Saúde · (67) 9 9242-2351</span>"
+                f"<span>{EMPRESA['nome']} · {EMPRESA['contatos']['whatsapp_texto']}</span>"
                 '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
             ),
             margin={"top": "14mm", "bottom": "16mm", "left": "13mm", "right": "13mm"},
@@ -218,7 +233,7 @@ def comprimir_pdf(caminho: Path) -> None:
     temporario = caminho.with_suffix(".tmp.pdf")
     with pymupdf.open(caminho) as doc:
         doc.rewrite_images(dpi_threshold=200, dpi_target=170, quality=80, lossy=True, lossless=True)
-        doc.set_metadata({"title": "UP_tecnologias em Saúde — Portfólio", "author": "UP_tecnologias em Saúde"})
+        doc.set_metadata({"title": f"{EMPRESA['nome']} — Portfólio", "author": EMPRESA["nome"]})
         doc.save(temporario, garbage=4, deflate=True)
     temporario.replace(caminho)
 

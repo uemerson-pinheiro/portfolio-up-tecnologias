@@ -83,6 +83,13 @@ p { margin: 0 0 1em; }
 .passo-telas { display: grid; gap: 22px; }
 .passo-celular .passo-telas { grid-template-columns: 1fr 1fr; align-items: start; }
 
+.passo-sem-tela > .largura, .passo-sem-tela:nth-child(even) > .largura { grid-template-columns: 1fr; }
+.passo-sem-tela .passo-texto { max-width: 820px; }
+.passo-itens { margin: 0; padding-left: 1.2em; color: var(--texto-suave); }
+.passo-itens li { margin-bottom: .35em; }
+.abertura-sem-capa { grid-template-columns: 1fr; }
+.abertura-sem-capa > div { max-width: 860px; }
+
 /* Figuras */
 .tela { margin: 0; }
 .tela figcaption { font-size: 14px; color: var(--texto-suave); margin-top: 10px; text-align: center; }
