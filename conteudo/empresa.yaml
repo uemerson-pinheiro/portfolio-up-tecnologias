@@ -1,0 +1,30 @@
+# Dados da empresa: aparecem no topo, no rodapé e no "Solicite uma proposta".
+# Para trocar a logo: coloque o arquivo em assets/img/marca/ e preencha "logo" (ex.: logo.svg).
+# As cores da marca ficam em modelo/estilo.css (variáveis --marca-*).
+
+nome: "UP_tecnologias em Saúde"
+logo: ""          # vazio = usa o nome em texto no lugar da logo
+slogan: "Sistemas para a gestão da saúde pública municipal"
+
+apresentacao: >-
+  Desenvolvemos sistemas para secretarias municipais de saúde a partir da rotina real
+  de quem trabalha nelas. Cada sistema nasce para resolver um problema concreto do dia a dia,
+  conversa com o e-SUS APS quando faz sentido e é instalado no servidor do próprio município,
+  para que os dados da população continuem sob a guarda da prefeitura.
+
+contatos:
+  whatsapp_texto: "(67) 9 9242-2351"
+  whatsapp_numero: "5567992422351"
+  email: "uppinheiro@gmail.com"
+  linkedin: "https://www.linkedin.com/in/uemerson-pinheiro-42b67784/"
+
+chamada:
+  titulo: "Solicite uma proposta"
+  texto: >-
+    Conte como funciona o transporte de pacientes no seu município. Apresentamos o sistema
+    em uma demonstração ao vivo e enviamos uma proposta de acordo com o porte e a necessidade
+    da secretaria.
+
+# Ordem dos sistemas no site. Cada um tem um arquivo em conteudo/sistemas/<id>.yaml.
+sistemas:
+  - ambulancias

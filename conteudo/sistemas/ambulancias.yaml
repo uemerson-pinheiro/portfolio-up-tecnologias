@@ -1,0 +1,155 @@
+# Sistema de Ambulâncias — Gestão de Frotas / Transporte Eletivo
+# Textos do site e do PDF. As imagens vêm de assets/img/telas/ambulancias/ (ambiente de demonstração, dados fictícios).
+# "recorte": [esquerda, topo, direita, base] em pixels da imagem original (opcional).
+
+id: ambulancias
+pasta_telas: ambulancias
+nome: "Gestão de Frotas — Transporte Eletivo"
+nome_curto: "Transporte Eletivo"
+resumo: >-
+  Agendamento, roteirização e controle das viagens de pacientes para tratamento fora do
+  município, com busca do paciente direto no e-SUS, confirmação de presença pelo motorista
+  no celular e relatórios que mostram onde a frota pode ser melhor aproveitada.
+capa: 02_visao_do_dia
+
+problema:
+  titulo: "O desafio"
+  texto: >-
+    Levar pacientes para consultas, exames e procedimentos em outras cidades é uma das rotinas
+    mais pesadas da secretaria de saúde. Quando ela depende de cadernos, planilhas e ligações:
+  itens:
+    - "o paciente é cadastrado de novo a cada viagem, com risco de erro em CPF, CNS e endereço;"
+    - "a montagem das rotas depende da memória de quem faz o despacho;"
+    - "veículos saem para a mesma cidade, no mesmo dia, com poltronas sobrando;"
+    - "não se sabe com rapidez quem embarcou, quem faltou e quantos quilômetros foram rodados;"
+    - "documentos de veículos e CNH de motoristas vencem sem ninguém perceber;"
+    - "faltam números para prestar contas e planejar o orçamento da frota."
+
+solucao:
+  titulo: "A solução"
+  texto: >-
+    Um sistema web, usado no navegador do computador e do celular, que acompanha a viagem do
+    começo ao fim: do agendamento do paciente ao relatório gerencial do mês.
+
+passos:
+  - titulo: "Agendar o paciente sem redigitar dados"
+    texto: >-
+      Basta digitar o CPF ou o nome. O sistema busca o cidadão direto no banco do e-SUS APS PEC
+      e no cadastro local, e preenche documento, endereço e telefone. Em seguida, o atendente
+      informa destino, tipo de atendimento, horário da consulta, acompanhantes e necessidades
+      especiais (cadeirante, maca, deficiência visual).
+    telas:
+      - arquivo: 04_novo_agendamento_busca_esus
+        legenda: "Passo 1: busca do paciente no e-SUS e no cadastro do sistema."
+      - arquivo: 05_novo_agendamento_formulario
+        legenda: "Passo 2: dados do agendamento, acompanhantes e necessidades."
+
+  - titulo: "Acompanhar os agendamentos do dia"
+    texto: >-
+      A lista de agendamentos mostra, por data e situação, quem vai viajar, para onde, em que
+      horário, com quais acompanhantes e necessidades, e se já está em alguma rota.
+    telas:
+      - arquivo: 03_agendamentos
+        legenda: "Agendamentos do dia com situação, necessidades e rota."
+
+  - titulo: "Montar as rotas"
+    texto: >-
+      O despacho monta rotas por destino, turno e veículo, com controle de poltronas: cada
+      acompanhante ocupa uma vaga. A rota mostra a ordem de embarque, os endereços, os destinos
+      e a situação de cada passageiro, e pode ser copiada para outra data.
+    telas:
+      - arquivo: 06_rotas_do_dia
+        legenda: "Rotas do dia com veículo, motorista, vagas e quilometragem."
+      - arquivo: 07_rota_detalhe
+        legenda: "Detalhe da rota: passageiros, acompanhantes, necessidades e situação."
+
+  - titulo: "Imprimir o relatório de viagem e os comprovantes"
+    texto: >-
+      Com um clique, o sistema gera o relatório de viagem para o motorista e o comprovante que
+      o paciente apresenta no embarque e em caso de fiscalização, em papel A4, dois por página.
+    telas:
+      - arquivo: 08_relatorio_de_viagem
+        legenda: "Relatório de viagem, com a identificação da secretaria."
+      - arquivo: 16_comprovantes
+        legenda: "Comprovante para a fiscalização em viagem."
+
+  - titulo: "Confirmar a presença no celular"
+    texto: >-
+      O motorista entra pelo navegador do celular, abre a rota do dia e registra a confirmação,
+      o embarque, o desembarque ou a falta de cada passageiro, um a um ou todos de uma vez.
+      A coordenação acompanha tudo em tempo real.
+    telas:
+      - arquivo: m01_login_celular
+        tipo: celular
+        legenda: "Acesso pelo celular."
+      - arquivo: m02_presenca_motorista
+        tipo: celular
+        legenda: "Confirmação de presença, embarque e desembarque."
+
+  - titulo: "Ver o dia de relance"
+    texto: >-
+      A visão do dia mostra a ocupação por categoria de veículo, as rotas em andamento e os
+      agendamentos que ainda não têm rota, com atalho para alocá-los.
+    telas:
+      - arquivo: 02_visao_do_dia
+        legenda: "Visão do dia: ocupação, rotas e agendamentos sem rota."
+
+  - titulo: "Medir e melhorar"
+    texto: >-
+      Os relatórios consolidado e detalhado filtram por período, destino, veículo, motorista e
+      situação, somam agendamentos, viagens, passageiros, quilômetros rodados, ocupação e faltas,
+      e exportam em CSV. O sistema também aponta os dias em que mais de um veículo foi para a
+      mesma cidade com poltronas sobrando, indicando viagens que poderiam ter sido evitadas.
+    telas:
+      - arquivo: 09_relatorio_consolidado
+        legenda: "Relatório consolidado e sugestão de viagens evitáveis."
+        recorte: [0, 0, 2880, 2700]
+      - arquivo: 10_relatorio_detalhado
+        legenda: "Relatório detalhado, com exportação em CSV."
+
+gestao:
+  titulo: "Frota, equipe e acesso"
+  texto: >-
+    Além das viagens, o sistema organiza o cadastro da frota e da equipe, e avisa sobre
+    vencimentos antes que virem problema.
+  telas:
+    - arquivo: 11_veiculos
+      legenda: "Frota com categoria, lugares, acessibilidade, quilometragem e documentos."
+    - arquivo: 12_veiculo_documentos
+      legenda: "Documentos do veículo (CRLV, seguro) com validade."
+    - arquivo: 13_equipe
+      legenda: "Equipe com cargo, registro, veículo vinculado e validade da CNH."
+    - arquivo: 18_usuarios
+      legenda: "Perfis de acesso: administrador, coordenador, despacho e motorista."
+      recorte: [456, 0, 2880, 1100]
+    - arquivo: 17_admin_licenca_esus
+      legenda: "Conexão com o e-SUS por usuário somente leitura."
+      recorte: [456, 0, 2060, 1974]
+
+diferenciais:
+  titulo: "Diferenciais"
+  itens:
+    - titulo: "Integrado ao e-SUS APS"
+      texto: "Busca o cidadão no banco do e-SUS PEC com um usuário somente leitura. Nada é alterado no e-SUS, e ninguém redigita dados."
+    - titulo: "Em conformidade com a LGPD"
+      texto: "Atende aos requisitos da Lei nº 13.709/2018: os dados ficam no servidor da prefeitura, que é a controladora; o acesso ao e-SUS é somente leitura; perfis por função limitam cada usuário ao mínimo necessário; a senha de conexão é gravada criptografada; e as alterações registram data e responsável."
+    - titulo: "Funciona no celular"
+      texto: "O motorista usa o navegador do celular, sem instalar aplicativo, para confirmar presença, embarque e desembarque."
+    - titulo: "Economia na frota"
+      texto: "O relatório de ocupação aponta viagens que poderiam ser evitadas juntando passageiros para a mesma cidade no mesmo dia."
+    - titulo: "Pronto para a fiscalização"
+      texto: "Relatório de viagem e comprovante do paciente impressos direto do sistema."
+    - titulo: "Cada um vê o que precisa"
+      texto: "Perfis de acesso separados para administração, coordenação, despacho e motoristas."
+
+implantacao:
+  titulo: "Como funciona a implantação"
+  passos:
+    - titulo: "Conversa e demonstração"
+      texto: "Entendemos a rotina do transporte no município e mostramos o sistema funcionando."
+    - titulo: "Instalação no servidor da prefeitura"
+      texto: "Instalador para Windows, banco PostgreSQL e licença vinculada ao servidor."
+    - titulo: "Conexão com o e-SUS"
+      texto: "Configuramos o acesso somente leitura ao banco do e-SUS APS PEC."
+    - titulo: "Cadastros e treinamento"
+      texto: "Cadastro de veículos, equipe, destinos e usuários, e orientação das equipes de despacho, coordenação e motoristas."

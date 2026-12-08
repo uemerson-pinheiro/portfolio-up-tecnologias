@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ empresa.nome }} — Portfólio</title>
+<meta name="description" content="{{ empresa.slogan }}">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="#inicio" aria-label="{{ empresa.nome }}">
+      {% if empresa.logo %}<img src="img/marca/{{ empresa.logo }}" alt="{{ empresa.nome }}">
+      {% else %}<span class="marca-simbolo" aria-hidden="true">UP</span><span class="marca-nome">{{ empresa.nome }}</span>{% endif %}
+    </a>
+    <nav class="menu" aria-label="Seções">
+      {% for s in sistemas %}<a href="#{{ s.id }}">{{ s.nome_curto }}</a>{% endfor %}
+      <a href="#{{ sistemas[0].id }}-diferenciais">Diferenciais</a>
+      <a href="#{{ sistemas[0].id }}-implantacao">Implantação</a>
+      <a class="botao botao-pequeno" href="#contato">Solicite uma proposta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="abertura">
+  <div class="largura abertura-grade">
+    <div>
+      <p class="sobretitulo">{{ empresa.nome }}</p>
+      <h1>{{ empresa.slogan }}</h1>
+      <p class="abertura-texto">{{ empresa.apresentacao }}</p>
+      <div class="abertura-acoes">
+        <a class="botao" href="#contato">Solicite uma proposta</a>
+        <a class="botao botao-contorno so-tela" href="{{ pdf_nome }}" download>Baixar em PDF</a>
+      </div>
+    </div>
+    <figure class="moldura moldura-abertura">
+      <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+      {{ imagem(sistemas[0].capa_img, eager=True) }}
+    </figure>
+  </div>
+</section>
+
+{% for s in sistemas %}
+<section class="sistema" id="{{ s.id }}">
+  <div class="largura">
+    <header class="sistema-cabecalho">
+      <p class="sobretitulo">Sistema</p>
+      <h2>{{ s.nome }}</h2>
+      <p class="sistema-resumo">{{ s.resumo }}</p>
+    </header>
+
+    <div class="duas-colunas">
+      <div class="cartao cartao-problema">
+        <h3>{{ s.problema.titulo }}</h3>
+        <p>{{ s.problema.texto }}</p>
+        <ul>{% for i in s.problema.itens %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      <div class="cartao cartao-solucao">
+        <h3>{{ s.solucao.titulo }}</h3>
+        <p>{{ s.solucao.texto }}</p>
+        <ol class="indice-passos">{% for p in s.passos %}<li><a href="#{{ s.id }}-passo-{{ loop.index }}">{{ p.titulo }}</a></li>{% endfor %}</ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="passos">
+    {% for p in s.passos %}
+    <article class="passo {% if p.telas|length > 1 %}passo-duplo{% endif %} {% if p.telas[0].tipo == 'celular' %}passo-celular{% endif %}" id="{{ s.id }}-passo-{{ loop.index }}">
+      <div class="largura">
+        <div class="passo-texto">
+          <span class="passo-numero">{{ '%02d' % loop.index }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </div>
+        <div class="passo-telas">
+          {% for t in p.telas %}{{ tela(t) }}{% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="largura">
+    <section class="bloco" id="{{ s.id }}-gestao">
+      <h3 class="bloco-titulo">{{ s.gestao.titulo }}</h3>
+      <p class="bloco-texto">{{ s.gestao.texto }}</p>
+      <div class="galeria">
+        {% for t in s.gestao.telas %}{{ tela(t) }}{% endfor %}
+      </div>
+    </section>
+
+    <section class="bloco" id="{{ s.id }}-diferenciais">
+      <h3 class="bloco-titulo">{{ s.diferenciais.titulo }}</h3>
+      <div class="diferenciais">
+        {% for d in s.diferenciais.itens %}
+        <div class="diferencial"><h4>{{ d.titulo }}</h4><p>{{ d.texto }}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="bloco" id="{{ s.id }}-implantacao">
+      <h3 class="bloco-titulo">{{ s.implantacao.titulo }}</h3>
+      <ol class="implantacao">
+        {% for p in s.implantacao.passos %}
+        <li><h4>{{ p.titulo }}</h4><p>{{ p.texto }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+</section>
+{% endfor %}
+
+<section class="contato" id="contato">
+  <div class="largura contato-grade">
+    <div>
+      <h2>{{ empresa.chamada.titulo }}</h2>
+      <p>{{ empresa.chamada.texto }}</p>
+    </div>
+    <ul class="contato-lista">
+      <li><span>WhatsApp / telefone</span><a href="https://wa.me/{{ empresa.contatos.whatsapp_numero }}">{{ empresa.contatos.whatsapp_texto }}</a></li>
+      <li><span>E-mail</span><a href="mailto:{{ empresa.contatos.email }}">{{ empresa.contatos.email }}</a></li>
+      <li><span>LinkedIn</span><a href="{{ empresa.contatos.linkedin }}">{{ empresa.contatos.linkedin | replace('https://www.', '') | trim('/') }}</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <p>{{ empresa.nome }} · As telas foram capturadas em um ambiente de demonstração, com dados fictícios. Nomes, CPFs, telefones e placas não pertencem a pessoas ou veículos reais.</p>
+  </div>
+</footer>
+
+<dialog class="ampliar" id="ampliar" aria-label="Tela ampliada">
+  <button class="ampliar-fechar" type="button" aria-label="Fechar">×</button>
+  <img alt="">
+  <p class="ampliar-legenda"></p>
+</dialog>
+
+<script>
+(function () {
+  var d = document.getElementById('ampliar');
+  if (!d || !d.showModal) return;
+  var img = d.querySelector('img'), leg = d.querySelector('.ampliar-legenda');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.tela-link');
+    if (!a) return;
+    e.preventDefault();
+    img.src = a.getAttribute('href');
+    img.alt = a.dataset.legenda || '';
+    leg.textContent = a.dataset.legenda || '';
+    d.showModal();
+  });
+  d.addEventListener('click', function (e) {
+    if (e.target === d || e.target.classList.contains('ampliar-fechar')) d.close();
+  });
+})();
+</script>
+</body>
+</html>

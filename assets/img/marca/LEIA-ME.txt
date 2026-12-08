@@ -1,0 +1,1 @@
+Coloque aqui a logo da UP_tecnologias (SVG ou PNG) e preencha 'logo' em conteudo/empresa.yaml.

@@ -1,0 +1,12 @@
+# Arquivos privados: NUNCA publicar (citam o cliente, senhas da demonstração e caminhos locais)
+PORTIFOLIO.MD
+*.local.txt
+*.local.md
+
+__pycache__/
+*.pyc
+*.tmp.pdf
+
+# Capturas originais (geradas no ambiente de demonstração; algumas mostram o roadmap "Em breve").
+# O site publica só as versões tratadas em docs/img/.
+assets/img/telas/
